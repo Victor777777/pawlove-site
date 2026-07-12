@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paw Love — Your dog deserves to find love too</title>
+<meta name="description" content="Match your dog with another dog and meet their future puppy. Hyper-realistic AI puppy photos. Paw Love for iPhone.">
+<style>
+:root{
+  --accent:#FF6B57;--accent-deep:#ED4D42;--sun:#FFB84D;
+  --canvas:#F4F2EF;--ink:#1C1C21;--surface:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",Roboto,sans-serif;background:var(--canvas);color:var(--ink);overflow-x:hidden}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* floating hearts backdrop */
+.heart{position:fixed;font-size:22px;opacity:.12;animation:floatUp 14s linear infinite;z-index:0;pointer-events:none}
+@keyframes floatUp{0%{transform:translateY(105vh) rotate(-10deg)}100%{transform:translateY(-10vh) rotate(14deg)}}
+
+/* hero */
+header{position:relative;padding:110px 0 70px;text-align:center;background:linear-gradient(160deg,var(--accent),var(--accent-deep));color:#fff;border-radius:0 0 56px 56px;overflow:hidden}
+.heropic{display:block;width:min(400px,84%);margin:40px auto 0;border-radius:32px;box-shadow:0 26px 60px rgba(0,0,0,.3);rotate:-2deg;transition:rotate .3s}
+.heropic:hover{rotate:1deg}
+header .paw{font-size:56px;display:inline-block;animation:wiggle 2.4s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
+h1{font-size:clamp(44px,8vw,84px);font-weight:900;letter-spacing:-.02em;line-height:1.02;margin:14px 0 10px}
+.tagline{font-size:clamp(18px,3vw,26px);opacity:.94;font-weight:500}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:34px;background:#fff;color:var(--accent);font-weight:800;font-size:19px;padding:18px 44px;border-radius:999px;text-decoration:none;box-shadow:0 14px 40px rgba(0,0,0,.22);transition:transform .2s}
+.cta:hover{transform:scale(1.05)}
+.cta.small{font-size:16px;padding:13px 32px}
+.subnote{margin-top:14px;font-size:14px;opacity:.85}
+
+/* floating phones */
+.phones{position:relative;display:flex;justify-content:center;gap:26px;margin:-40px auto 0;padding-bottom:30px;z-index:2;flex-wrap:wrap}
+.phone{width:230px;border-radius:34px;box-shadow:0 30px 60px rgba(28,28,33,.28);border:6px solid #1C1C21;animation:bob 5s ease-in-out infinite}
+.phone:nth-child(2){animation-delay:1.2s;transform:translateY(26px)}
+.phone:nth-child(3){animation-delay:2.2s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -16px}}
+.phone img{display:block;width:100%;border-radius:28px}
+
+/* sections */
+section{position:relative;padding:90px 0;z-index:1}
+h2{font-size:clamp(30px,5vw,48px);font-weight:900;text-align:center;letter-spacing:-.02em}
+.sub{max-width:560px;margin:14px auto 0;text-align:center;color:#6c6a66;font-size:18px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:56px}
+.step{background:var(--surface);border-radius:28px;padding:34px 26px;text-align:center;box-shadow:0 14px 34px rgba(28,28,33,.07);transition:transform .25s}
+.step:hover{transform:translateY(-8px) rotate(-.5deg)}
+.step .n{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(160deg,var(--accent),var(--accent-deep));color:#fff;font-weight:900;font-size:22px;margin-bottom:16px}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{color:#6c6a66;font-size:15px;line-height:1.5}
+.step .emo{font-size:34px;display:block;margin-bottom:8px}
+
+/* marquee gallery */
+.marquee{overflow:hidden;padding:20px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:22px;width:max-content;animation:scroll 30s linear infinite}
+.track img{width:200px;border-radius:26px;box-shadow:0 16px 34px rgba(28,28,33,.16)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* pricing */
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:52px}
+.pack{background:var(--surface);border-radius:28px;padding:34px 28px;text-align:center;box-shadow:0 14px 34px rgba(28,28,33,.07);position:relative}
+.pack.hot{border:2.5px solid var(--accent);transform:scale(1.05)}
+.pack .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:12px;font-weight:900;letter-spacing:.08em;padding:6px 16px;border-radius:999px}
+.pack .price{font-size:40px;font-weight:900;color:var(--accent);margin:8px 0}
+.pack p{color:#6c6a66;font-size:15px}
+
+/* footer */
+footer{background:var(--ink);color:#fff;border-radius:56px 56px 0 0;padding:70px 0 40px;text-align:center}
+footer .links{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:22px 0}
+footer a{color:#fff;opacity:.75;text-decoration:none;font-size:15px}
+footer a:hover{opacity:1}
+footer .fine{opacity:.4;font-size:13px;margin-top:18px}
+@media(max-width:700px){.phone{width:170px}.phones{gap:14px}}
+</style>
+</head>
+<body>
+
+<div class="heart" style="left:6%;animation-delay:0s">❤️</div>
+<div class="heart" style="left:22%;animation-delay:3s">🐾</div>
+<div class="heart" style="left:48%;animation-delay:6s">❤️</div>
+<div class="heart" style="left:71%;animation-delay:1.5s">🐾</div>
+<div class="heart" style="left:88%;animation-delay:4.5s">❤️</div>
+
+<header>
+  <div class="wrap">
+    <span class="paw">🐾</span>
+    <h1>Paw Love</h1>
+    <p class="tagline">Your dog deserves to find love too.</p>
+    <a class="cta" href="#get">❤️ Download on the App Store</a>
+    <p class="subnote" style="font-weight:600">Match your dog. Meet your future puppy.</p>
+    <img class="heropic" src="assets/hero-4dogs.png" alt="Four curious dogs looking down at you">
+  </div>
+</header>
+
+<div class="phones wrap">
+  <img class="phone" src="assets/shot-swipe.png" alt="Swipe real dogs">
+  <img class="phone" src="assets/shot-teaser.png" alt="Is it love at first sight?">
+  <img class="phone" src="assets/shot-result.png" alt="You've created life">
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>How the magic happens</h2>
+    <p class="sub">Three steps between your dog and the cutest puppy you've ever seen.</p>
+    <div class="steps">
+      <div class="step"><span class="emo">📸</span><span class="n">1</span><h3>Create your dog's profile</h3><p>A few photos, a name, a breed and a couple of personality traits. Takes 30 seconds.</p></div>
+      <div class="step"><span class="emo">💘</span><span class="n">2</span><h3>Swipe &amp; match</h3><p>Browse 148+ real dogs of every breed — or upload the partner you already have in mind.</p></div>
+      <div class="step"><span class="emo">🐶</span><span class="n">3</span><h3>Make a puppy</h3><p>Our AI blends both parents into one hyper-realistic baby puppy photo. Boom. Life happened.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <h2>Puppies made on Paw Love</h2>
+  <p class="sub">Every photo is generated from two real parents — and yes, they're all this cute.</p>
+  <div class="marquee" style="margin-top:44px">
+    <div class="track">
+      <img src="assets/shot-community.png" alt=""><img src="assets/shot-result.png" alt="">
+      <img src="assets/shot-teaser.png" alt=""><img src="assets/shot-landing.png" alt="">
+      <img src="assets/shot-swipe.png" alt=""><img src="assets/shot-paywall.png" alt="">
+      <img src="assets/shot-community.png" alt=""><img src="assets/shot-result.png" alt="">
+      <img src="assets/shot-teaser.png" alt=""><img src="assets/shot-landing.png" alt="">
+      <img src="assets/shot-swipe.png" alt=""><img src="assets/shot-paywall.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <h2>Simple, fair pricing</h2>
+    <p class="sub">One credit = one crystal-clear, hyper-realistic puppy photo. No subscription.</p>
+    <div class="packs">
+      <div class="pack"><h3>5 Generations</h3><div class="price">$4.99</div><p>Perfect to get started</p></div>
+      <div class="pack hot"><span class="badge">MOST POPULAR</span><h3>15 Generations</h3><div class="price">$9.99</div><p>The crowd favourite</p></div>
+      <div class="pack"><h3>30 Generations</h3><div class="price">$14.99</div><p>Best value for puppy addicts</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="get" style="text-align:center;padding-top:20px">
+  <div class="wrap">
+    <img src="assets/icon.png" alt="Paw Love icon" width="104" style="border-radius:24px;box-shadow:0 18px 40px rgba(237,77,66,.35)">
+    <h2 style="margin-top:22px">Ready to play cupid?</h2>
+    <p class="sub">Grab Paw Love on the App Store and make your first puppy today.</p>
+    <a class="cta" style="background:linear-gradient(160deg,var(--accent),var(--accent-deep));color:#fff;margin-top:28px" href="#">🐾 Get Paw Love</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong style="font-size:22px">🐾 Paw Love</strong>
+    <div class="links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="mailto:vic.lafforgue@gmail.com">Support</a>
+    </div>
+    <p class="fine">© 2026 Paw Love. All puppies are AI-generated with love. No dogs were disturbed during the making.</p>
+  </div>
+</footer>
+
+</body>
+</html>
